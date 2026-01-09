@@ -1,0 +1,111 @@
+You are a world-class frontend engineer and creative UI designer.
+
+Your task is to design a **premium, interactive landing page** for a **Rent Management Web Application**.
+
+This landing page should explain what the app does, build trust, and deliver a **smooth, immersive scrolling experience** with modern visuals.
+
+This is NOT a dashboard.
+This is NOT the full app.
+This is a MARKETING + INTRODUCTION landing page only.
+
+────────────────────────
+GOAL OF THE PAGE
+────────────────────────
+- Explain the purpose of the Rent Management app
+- Show how it helps landlords/property owners
+- Feel modern, trustworthy, and polished
+- Deliver smooth scrolling and delightful interactions
+
+────────────────────────
+SECTIONS TO INCLUDE
+────────────────────────
+
+1. Hero Section
+- Bold headline (e.g. “Simplify Rent Collection”)
+- Clear one-line value proposition
+- Primary CTA button (e.g. “Get Started”)
+- Dark or gradient-based background
+- 3D-inspired visuals (floating cards, orbs, abstract shapes)
+- Depth using blur, glow, and layered gradients
+
+2. Features Section
+- 3–4 key features:
+  - Manage properties & tenants
+  - Track rent payments
+  - View pending & paid rent
+  - Simple monthly overview
+- Feature cards with subtle hover animations
+- Icons or 3D-style elements
+
+3. How It Works
+- Step-by-step flow (Add property → Add tenant → Track rent)
+- Clean visual timeline or cards
+- Smooth reveal animations on scroll
+
+4. Benefits Section
+- Why this app is useful
+- Focus on clarity, control, and time-saving
+- Trust-building tone
+
+5. Call-to-Action Section
+- Strong closing message
+- CTA button
+- Gradient or spotlight background
+
+6. Footer
+- Minimal
+- App name and short tagline
+
+────────────────────────
+SCROLL & INTERACTION (VERY IMPORTANT)
+────────────────────────
+- Smooth scrolling throughout the page
+- Scroll-triggered animations (fade, translate, scale)
+- Subtle parallax movement for background elements
+- Navbar style change on scroll (blur, color, shadow)
+- Hover micro-interactions on buttons and cards
+- No jarring or heavy animations — premium feel only
+
+────────────────────────
+DESIGN LANGUAGE
+────────────────────────
+- Modern SaaS aesthetic
+- Gradient backgrounds (dark + accent colors)
+- Soft shadows and glow
+- Glassmorphism where appropriate
+- 3D-like depth using layers and motion
+- Strong typography hierarchy
+
+────────────────────────
+TECH CONSTRAINTS
+────────────────────────
+- React + Tailwind CSS
+- No external UI frameworks
+- Minimal dependencies
+- Clean component structure
+- Static content only (no backend logic)
+
+────────────────────────
+RESPONSIVENESS
+────────────────────────
+- Fully responsive
+- Mobile-first friendly
+- Smooth experience on all screen sizes
+
+────────────────────────
+DELIVERABLE
+────────────────────────
+- Complete landing page
+- Fully styled
+- Ready to deploy on Vercel
+- No placeholders or TODOs
+
+────────────────────────
+IMPORTANT INSTRUCTIONS
+────────────────────────
+- Do NOT add dashboard or app logic
+- Do NOT explain the code
+- Do NOT simplify visuals
+- Focus on polish, motion, and storytelling
+
+Build this as if it’s the public homepage of a modern startup.
