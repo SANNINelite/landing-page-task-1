@@ -1,7 +1,17 @@
-import { useEffect, useRef, useState } from 'react';
-import { motion, useScroll, useTransform, useInView } from 'framer-motion';
-import { Building2, Users, CreditCard, BarChart3, ArrowRight, Check, Sparkles, Home, ChevronRight } from 'lucide-react';
-import heroImage from '@assets/generated_images/abstract_3d_dark_saas_hero.png';
+import { useEffect, useRef, useState } from "react";
+import { motion, useScroll, useTransform, useInView } from "framer-motion";
+import {
+  Building2,
+  Users,
+  CreditCard,
+  BarChart3,
+  ArrowRight,
+  Check,
+  Sparkles,
+  Home,
+  ChevronRight,
+} from "lucide-react";
+import heroImage from "@assets/generated_images/abstract_3d_dark_saas_hero.png";
 
 function useScrollAnimation(threshold = 0.1) {
   const ref = useRef(null);
@@ -14,8 +24,8 @@ function Navbar() {
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   return (
@@ -24,7 +34,7 @@ function Navbar() {
       animate={{ y: 0 }}
       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
-        scrolled ? 'glass-strong shadow-2xl' : 'bg-transparent'
+        scrolled ? "glass-strong shadow-2xl" : "bg-transparent"
       }`}
     >
       <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
@@ -32,12 +42,29 @@ function Navbar() {
           <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[hsl(var(--primary))] to-[hsl(var(--accent))] flex items-center justify-center">
             <Home className="w-5 h-5 text-background" />
           </div>
-          <span className="font-display text-xl font-semibold tracking-tight">RentFlow</span>
+          <span className="font-display text-xl font-semibold tracking-tight">
+            RentFlow
+          </span>
         </div>
         <div className="hidden md:flex items-center gap-8">
-          <a href="#features" className="text-muted-foreground hover:text-foreground transition-colors text-sm font-medium">Features</a>
-          <a href="#how-it-works" className="text-muted-foreground hover:text-foreground transition-colors text-sm font-medium">How it Works</a>
-          <a href="#benefits" className="text-muted-foreground hover:text-foreground transition-colors text-sm font-medium">Benefits</a>
+          <a
+            href="#features"
+            className="text-muted-foreground hover:text-foreground transition-colors text-sm font-medium"
+          >
+            Features
+          </a>
+          <a
+            href="#how-it-works"
+            className="text-muted-foreground hover:text-foreground transition-colors text-sm font-medium"
+          >
+            How it Works
+          </a>
+          <a
+            href="#benefits"
+            className="text-muted-foreground hover:text-foreground transition-colors text-sm font-medium"
+          >
+            Benefits
+          </a>
         </div>
         <button
           data-testid="button-get-started-nav"
@@ -59,33 +86,37 @@ function HeroSection() {
   return (
     <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
       <div className="absolute inset-0">
-        <img src={heroImage} alt="" className="w-full h-full object-cover opacity-40" />
+        <img
+          src={heroImage}
+          alt=""
+          className="w-full h-full object-cover opacity-40"
+        />
         <div className="absolute inset-0 bg-gradient-to-b from-background/60 via-background/80 to-background" />
       </div>
-      
-      <motion.div 
+
+      <motion.div
         style={{ y: y2 }}
         className="absolute top-20 left-[10%] w-72 h-72 rounded-full bg-[hsl(var(--primary)/0.15)] blur-[100px] animate-pulse-glow"
       />
-      <motion.div 
+      <motion.div
         style={{ y: y1 }}
         className="absolute bottom-20 right-[15%] w-96 h-96 rounded-full bg-[hsl(var(--accent)/0.1)] blur-[120px] animate-pulse-glow"
       />
-      
-      <motion.div 
+
+      <motion.div
         className="absolute top-1/4 right-[20%] w-20 h-20 rounded-2xl glass rotate-12 animate-float opacity-60"
         style={{ y: y1 }}
       />
-      <motion.div 
+      <motion.div
         className="absolute bottom-1/3 left-[15%] w-16 h-16 rounded-full glass animate-float-delayed opacity-50"
         style={{ y: y2 }}
       />
-      <motion.div 
+      <motion.div
         className="absolute top-1/2 right-[10%] w-12 h-12 rounded-lg glass -rotate-12 animate-float-slow opacity-40"
         style={{ y: y1 }}
       />
 
-      <motion.div 
+      <motion.div
         style={{ opacity }}
         className="relative z-10 max-w-5xl mx-auto px-6 text-center"
       >
@@ -96,7 +127,9 @@ function HeroSection() {
           className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass mb-8"
         >
           <Sparkles className="w-4 h-4 text-[hsl(var(--primary))]" />
-          <span className="text-sm text-muted-foreground">Trusted by 2,000+ landlords</span>
+          <span className="text-sm text-muted-foreground">
+            Trusted by 2,000+ landlords
+          </span>
         </motion.div>
 
         <motion.h1
@@ -115,7 +148,8 @@ function HeroSection() {
           transition={{ duration: 0.8, delay: 0.5 }}
           className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-10 leading-relaxed"
         >
-          The modern platform for landlords to manage properties, track payments, and stay organized — all in one beautiful dashboard.
+          The modern platform for landlords to manage properties, track
+          payments, and stay organized — all in one beautiful dashboard.
         </motion.p>
 
         <motion.div
@@ -156,28 +190,32 @@ function HeroSection() {
 const features = [
   {
     icon: Building2,
-    title: 'Property Management',
-    description: 'Organize all your properties in one place. Track addresses, units, and key details effortlessly.',
-    gradient: 'from-[hsl(var(--primary))] to-[hsl(174,72%,40%)]'
+    title: "Property Management",
+    description:
+      "Organize all your properties in one place. Track addresses, units, and key details effortlessly.",
+    gradient: "from-[hsl(var(--primary))] to-[hsl(174,72%,40%)]",
   },
   {
     icon: Users,
-    title: 'Tenant Tracking',
-    description: 'Manage tenant information, lease dates, and contact details with a clean, intuitive interface.',
-    gradient: 'from-[hsl(var(--accent))] to-[hsl(280,70%,50%)]'
+    title: "Tenant Tracking",
+    description:
+      "Manage tenant information, lease dates, and contact details with a clean, intuitive interface.",
+    gradient: "from-[hsl(var(--accent))] to-[hsl(280,70%,50%)]",
   },
   {
     icon: CreditCard,
-    title: 'Payment Monitoring',
-    description: 'See who has paid and who hasn\'t at a glance. Never miss a late payment again.',
-    gradient: 'from-[hsl(350,80%,60%)] to-[hsl(20,90%,55%)]'
+    title: "Payment Monitoring",
+    description:
+      "See who has paid and who hasn't at a glance. Never miss a late payment again.",
+    gradient: "from-[hsl(350,80%,60%)] to-[hsl(20,90%,55%)]",
   },
   {
     icon: BarChart3,
-    title: 'Monthly Overview',
-    description: 'Visual dashboards show your income, pending amounts, and payment trends over time.',
-    gradient: 'from-[hsl(200,80%,55%)] to-[hsl(var(--primary))]'
-  }
+    title: "Monthly Overview",
+    description:
+      "Visual dashboards show your income, pending amounts, and payment trends over time.",
+    gradient: "from-[hsl(200,80%,55%)] to-[hsl(var(--primary))]",
+  },
 ];
 
 function FeaturesSection() {
@@ -187,7 +225,7 @@ function FeaturesSection() {
     <section id="features" className="relative py-32 overflow-hidden">
       <div className="absolute inset-0 noise-overlay" />
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-[hsl(var(--primary)/0.05)] rounded-full blur-[150px]" />
-      
+
       <div className="relative z-10 max-w-7xl mx-auto px-6">
         <motion.div
           ref={ref}
@@ -200,11 +238,13 @@ function FeaturesSection() {
             Features
           </span>
           <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-6">
-            Everything you need to<br />
+            Everything you need to
+            <br />
             <span className="text-gradient">manage rent</span>
           </h2>
           <p className="text-muted-foreground text-lg max-w-2xl mx-auto">
-            Powerful tools designed specifically for landlords and property managers
+            Powerful tools designed specifically for landlords and property
+            managers
           </p>
         </motion.div>
 
@@ -217,15 +257,24 @@ function FeaturesSection() {
               transition={{ duration: 0.6, delay: index * 0.1 }}
               className="group relative"
             >
-              <div className="absolute inset-0 bg-gradient-to-r opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-3xl blur-xl -z-10"
-                style={{ background: `linear-gradient(135deg, hsl(var(--primary) / 0.1), hsl(var(--accent) / 0.1))` }}
+              <div
+                className="absolute inset-0 bg-gradient-to-r opacity-0 group-hover:opacity-100 transition-opacity duration-500 rounded-3xl blur-xl -z-10"
+                style={{
+                  background: `linear-gradient(135deg, hsl(var(--primary) / 0.1), hsl(var(--accent) / 0.1))`,
+                }}
               />
               <div className="glass-strong rounded-3xl p-8 h-full hover:border-[hsl(var(--primary)/0.3)] transition-all duration-500 group-hover:translate-y-[-4px]">
-                <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${feature.gradient} flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300`}>
+                <div
+                  className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${feature.gradient} flex items-center justify-center mb-6 group-hover:scale-110 transition-transform duration-300`}
+                >
                   <feature.icon className="w-7 h-7 text-white" />
                 </div>
-                <h3 className="font-display text-2xl font-semibold mb-3">{feature.title}</h3>
-                <p className="text-muted-foreground leading-relaxed">{feature.description}</p>
+                <h3 className="font-display text-2xl font-semibold mb-3">
+                  {feature.title}
+                </h3>
+                <p className="text-muted-foreground leading-relaxed">
+                  {feature.description}
+                </p>
               </div>
             </motion.div>
           ))}
@@ -237,20 +286,23 @@ function FeaturesSection() {
 
 const steps = [
   {
-    number: '01',
-    title: 'Add Your Properties',
-    description: 'Enter your property details — addresses, unit numbers, and rental amounts.'
+    number: "01",
+    title: "Add Your Properties",
+    description:
+      "Enter your property details — addresses, unit numbers, and rental amounts.",
   },
   {
-    number: '02',
-    title: 'Register Tenants',
-    description: 'Add tenant information and link them to their respective properties.'
+    number: "02",
+    title: "Register Tenants",
+    description:
+      "Add tenant information and link them to their respective properties.",
   },
   {
-    number: '03',
-    title: 'Track Payments',
-    description: 'Mark rent as paid or pending. Get instant visibility into your cash flow.'
-  }
+    number: "03",
+    title: "Track Payments",
+    description:
+      "Mark rent as paid or pending. Get instant visibility into your cash flow.",
+  },
 ];
 
 function HowItWorksSection() {
@@ -259,7 +311,7 @@ function HowItWorksSection() {
   return (
     <section id="how-it-works" className="relative py-32 overflow-hidden">
       <div className="absolute right-0 top-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-[hsl(var(--accent)/0.05)] rounded-full blur-[150px]" />
-      
+
       <div className="relative z-10 max-w-7xl mx-auto px-6">
         <motion.div
           ref={ref}
@@ -272,14 +324,15 @@ function HowItWorksSection() {
             How It Works
           </span>
           <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-6">
-            Get started in<br />
+            Get started in
+            <br />
             <span className="text-gradient">three simple steps</span>
           </h2>
         </motion.div>
 
         <div className="relative">
           <div className="absolute left-[60px] top-0 bottom-0 w-px bg-gradient-to-b from-transparent via-[hsl(var(--primary)/0.3)] to-transparent hidden lg:block" />
-          
+
           <div className="space-y-12 lg:space-y-20">
             {steps.map((step, index) => (
               <motion.div
@@ -291,15 +344,21 @@ function HowItWorksSection() {
               >
                 <div className="relative">
                   <div className="w-[120px] h-[120px] rounded-3xl glass-strong flex items-center justify-center">
-                    <span className="font-display text-4xl font-bold text-gradient">{step.number}</span>
+                    <span className="font-display text-4xl font-bold text-gradient">
+                      {step.number}
+                    </span>
                   </div>
                   <div className="absolute -right-4 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-[hsl(var(--primary))] hidden lg:flex items-center justify-center">
                     <ChevronRight className="w-4 h-4 text-primary-foreground" />
                   </div>
                 </div>
                 <div className="flex-1 lg:pt-6">
-                  <h3 className="font-display text-2xl lg:text-3xl font-semibold mb-3">{step.title}</h3>
-                  <p className="text-muted-foreground text-lg leading-relaxed max-w-xl">{step.description}</p>
+                  <h3 className="font-display text-2xl lg:text-3xl font-semibold mb-3">
+                    {step.title}
+                  </h3>
+                  <p className="text-muted-foreground text-lg leading-relaxed max-w-xl">
+                    {step.description}
+                  </p>
                 </div>
               </motion.div>
             ))}
@@ -311,12 +370,12 @@ function HowItWorksSection() {
 }
 
 const benefits = [
-  'Crystal-clear visibility into all payments',
-  'Save hours on manual tracking',
-  'Never miss a payment deadline',
-  'Beautiful, intuitive interface',
-  'Access from any device',
-  'Secure and private data'
+  "Crystal-clear visibility into all payments",
+  "Save hours on manual tracking",
+  "Never miss a payment deadline",
+  "Beautiful, intuitive interface",
+  "Access from any device",
+  "Secure and private data",
 ];
 
 function BenefitsSection() {
@@ -326,7 +385,7 @@ function BenefitsSection() {
     <section id="benefits" className="relative py-32 overflow-hidden">
       <div className="absolute inset-0 noise-overlay" />
       <div className="absolute left-0 top-1/3 w-[500px] h-[500px] bg-[hsl(var(--primary)/0.08)] rounded-full blur-[150px]" />
-      
+
       <div className="relative z-10 max-w-7xl mx-auto px-6">
         <div className="grid lg:grid-cols-2 gap-16 items-center">
           <motion.div
@@ -339,14 +398,16 @@ function BenefitsSection() {
               Benefits
             </span>
             <h2 className="font-display text-4xl md:text-5xl font-bold tracking-tight mb-6">
-              Why landlords<br />
+              Why landlords
+              <br />
               <span className="text-gradient">love RentFlow</span>
             </h2>
             <p className="text-muted-foreground text-lg mb-10 leading-relaxed">
-              We built RentFlow to eliminate the chaos of spreadsheets and sticky notes. 
-              Finally, a tool that respects your time and keeps you in control.
+              We built RentFlow to eliminate the chaos of spreadsheets and
+              sticky notes. Finally, a tool that respects your time and keeps
+              you in control.
             </p>
-            
+
             <div className="grid sm:grid-cols-2 gap-4">
               {benefits.map((benefit, index) => (
                 <motion.div
@@ -381,12 +442,16 @@ function BenefitsSection() {
                     </div>
                     <div>
                       <p className="font-semibold">123 Oak Street</p>
-                      <p className="text-sm text-muted-foreground">Unit 4B • $1,800/mo</p>
+                      <p className="text-sm text-muted-foreground">
+                        Unit 4B • $1,800/mo
+                      </p>
                     </div>
                   </div>
-                  <span className="px-3 py-1 rounded-full text-xs font-semibold bg-green-500/20 text-green-400">Paid</span>
+                  <span className="px-3 py-1 rounded-full text-xs font-semibold bg-green-500/20 text-green-400">
+                    Paid
+                  </span>
                 </div>
-                
+
                 <div className="flex items-center justify-between p-4 rounded-2xl bg-white/5">
                   <div className="flex items-center gap-4">
                     <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-orange-500 to-red-500 flex items-center justify-center">
@@ -394,12 +459,16 @@ function BenefitsSection() {
                     </div>
                     <div>
                       <p className="font-semibold">456 Maple Ave</p>
-                      <p className="text-sm text-muted-foreground">Unit 2A • $2,200/mo</p>
+                      <p className="text-sm text-muted-foreground">
+                        Unit 2A • $2,200/mo
+                      </p>
                     </div>
                   </div>
-                  <span className="px-3 py-1 rounded-full text-xs font-semibold bg-yellow-500/20 text-yellow-400">Pending</span>
+                  <span className="px-3 py-1 rounded-full text-xs font-semibold bg-yellow-500/20 text-yellow-400">
+                    Pending
+                  </span>
                 </div>
-                
+
                 <div className="flex items-center justify-between p-4 rounded-2xl bg-white/5">
                   <div className="flex items-center gap-4">
                     <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-blue-500 to-purple-500 flex items-center justify-center">
@@ -407,22 +476,32 @@ function BenefitsSection() {
                     </div>
                     <div>
                       <p className="font-semibold">789 Pine Road</p>
-                      <p className="text-sm text-muted-foreground">Unit 1 • $1,450/mo</p>
+                      <p className="text-sm text-muted-foreground">
+                        Unit 1 • $1,450/mo
+                      </p>
                     </div>
                   </div>
-                  <span className="px-3 py-1 rounded-full text-xs font-semibold bg-green-500/20 text-green-400">Paid</span>
+                  <span className="px-3 py-1 rounded-full text-xs font-semibold bg-green-500/20 text-green-400">
+                    Paid
+                  </span>
                 </div>
               </div>
-              
+
               <div className="mt-8 pt-6 border-t border-white/10">
                 <div className="flex items-center justify-between">
                   <div>
-                    <p className="text-sm text-muted-foreground">Total collected</p>
-                    <p className="font-display text-3xl font-bold text-gradient">$3,250</p>
+                    <p className="text-sm text-muted-foreground">
+                      Total collected
+                    </p>
+                    <p className="font-display text-3xl font-bold text-gradient">
+                      $3,250
+                    </p>
                   </div>
                   <div className="text-right">
                     <p className="text-sm text-muted-foreground">Pending</p>
-                    <p className="font-display text-3xl font-bold text-yellow-400">$2,200</p>
+                    <p className="font-display text-3xl font-bold text-yellow-400">
+                      $2,200
+                    </p>
                   </div>
                 </div>
               </div>
@@ -443,7 +522,7 @@ function CTASection() {
         <div className="absolute inset-0 bg-gradient-to-br from-[hsl(var(--primary)/0.15)] via-background to-[hsl(var(--accent)/0.1)]" />
         <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[hsl(var(--primary)/0.1)] rounded-full blur-[200px] animate-pulse-glow" />
       </div>
-      
+
       <motion.div
         ref={ref}
         initial={{ opacity: 0, y: 40 }}
@@ -452,11 +531,13 @@ function CTASection() {
         className="relative z-10 max-w-4xl mx-auto px-6 text-center"
       >
         <h2 className="font-display text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight mb-6">
-          Ready to simplify your<br />
+          Ready to simplify your
+          <br />
           <span className="text-gradient text-glow">rent management?</span>
         </h2>
         <p className="text-muted-foreground text-lg md:text-xl max-w-2xl mx-auto mb-10">
-          Join thousands of landlords who've already made the switch. Start for free today.
+          Join thousands of landlords who've already made the switch. Start for
+          free today.
         </p>
         <button
           data-testid="button-get-started-cta"
